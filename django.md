@@ -7,6 +7,7 @@
 * python manage.py runserver [IP:端口] # 启动开发服务
 ## 项目结构
 <img width="1660" height="477" alt="image" src="https://github.com/user-attachments/assets/be49da33-cb0c-4289-8c3d-d1114c49d599" />
+
 * manage.py 是 Django 项目的命令行工具入口
 * settings.py 是 Django 项目的配置文件
 * urls.py（URL 调度中心）
