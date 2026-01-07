@@ -23,14 +23,16 @@ from django.http import HttpResponse
 def index(request):
     return HttpResponse("Hello world,you're at the polls index.")
 ```
-```polls/urls.py
+polls/urls.py
+```python
 from django.urls import path
 from . import views
 urlpatterns = [
     path("", views.index, name="index")
 ]
 ```
-```djangotutorial/urls.py
+** djangotutorial/urls.py **
+```python
 from django.contrib import admin
 from django.urls import include,path
 
