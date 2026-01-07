@@ -3,7 +3,7 @@
 * django-admin startapp 应用名称 # 创建新应用
 * django-admin check # 检查项目配置
 * django-admin makemigrations  # 创建迁移文件
-* django-admin migrate        # 应用迁移到数据库
+* django-admin migrate manage.py或python manage.py migrate        # 应用迁移到数据库，会查看 settings.py中的[INSTALLED_APPS]配置，并根据 settings.py 文件中的数据库配置和随应用提供的数据库迁移文件，创建任何必要的数据库表
 * python manage.py runserver [IP:端口] # 启动开发服务
 ## 项目结构
 <img width="1660" height="477" alt="image" src="https://github.com/user-attachments/assets/be49da33-cb0c-4289-8c3d-d1114c49d599" />
@@ -13,4 +13,35 @@
 * urls.py（URL 调度中心）
 * wsgi.py 是WSGI（Web Server Gateway Interface）配置，用于传统同步服务器（如 Gunicorn、uWSGI）。生产环境通过此文件启动项目。
 * asgi.py 是 ASGI（Asynchronous Server Gateway Interface）配置，支持异步服务器（如 Daphne、Uvicorn）。用于 WebSocket 或异步视图。
+## django-demo1-编写一个视图
+1. 执行django-admin startproject djangotutorial，创建项目
+2. 执行django-admin startapp polls，创建应用
+3. 编写视图代码
+```polls/views.py
+from django.http import HttpResponse
+
+def index(request):
+    return HttpResponse("Hello world,you're at the polls index.")
+```
+```polls/urls.py
+from django.urls import path
+from . import views
+urlpatterns = [
+    path("", views.index, name="index")
+]
+```
+```djangotutorial/urls.py
+from django.contrib import admin
+from django.urls import include,path
+
+urlpatterns = [
+    path("polls/", include("polls.urls")),
+    path('admin/', admin.site.urls),
+]
+```
+4. 执行python manage.py runserver，启动项目，或在pycharm中配置，后续无需用命令启动
+<img width="951" height="445" alt="image" src="https://github.com/user-attachments/assets/28d57f8e-6d75-48ae-8948-127dece418a4" />
+<img width="661" height="228" alt="image" src="https://github.com/user-attachments/assets/3d7262c3-7b43-4908-8fb6-e69010f1daab" />
+
+
 
