@@ -17,7 +17,8 @@
 1. 执行django-admin startproject djangotutorial，创建项目
 2. 执行django-admin startapp polls，创建应用
 3. 编写视图代码
-```polls/views.py
+polls/views.py
+```python
 from django.http import HttpResponse
 
 def index(request):
@@ -31,7 +32,7 @@ urlpatterns = [
     path("", views.index, name="index")
 ]
 ```
-** djangotutorial/urls.py **
+djangotutorial/urls.py
 ```python
 from django.contrib import admin
 from django.urls import include,path
