@@ -17,6 +17,7 @@
 1. 执行django-admin startproject djangotutorial，创建项目
 2. 执行django-admin startapp polls，创建应用
 3. 编写视图代码
+
 polls/views.py
 ```python
 from django.http import HttpResponse
