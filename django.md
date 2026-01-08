@@ -47,5 +47,51 @@ urlpatterns = [
 <img width="951" height="445" alt="image" src="https://github.com/user-attachments/assets/28d57f8e-6d75-48ae-8948-127dece418a4" />
 <img width="661" height="228" alt="image" src="https://github.com/user-attachments/assets/3d7262c3-7b43-4908-8fb6-e69010f1daab" />
 
+## django-demo2 - 数据库配置（mysql）
+1.创建一个项目名为HelloWorld,创建一个app为TestModel,创建一个数据库testdb
+2.安装mysql驱动： pip install pymysql
+3.代码配置
+
+HelloWorld/settings.py
+```python
+....
+# 数据库配置
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',    # 数据库引擎
+        'NAME': 'testdb', # 数据库名称
+        'HOST': '127.0.0.1', # 数据库地址，本机 ip 地址 127.0.0.1
+        'PORT': 3306, # 端口
+        'USER': 'root',  # 数据库用户名
+        'PASSWORD': 'xxx', # 数据库密码
+    }
+}
+# 应用配置
+INSTALLED_APPS = [
+    'TestModel.apps.TestmodelConfig', # 添加此项
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+```
+<img width="1933" height="630" alt="image" src="https://github.com/user-attachments/assets/e66f2eef-441e-4d84-8db3-a649dd08defb" />
+
+HelloWorld/__init__.py
+```python
+import pymysql
+pymysql.install_as_MySQLdb()
+```
+TestModel/models.py
+```python
+from django.db import models
+class Test(models.Model): # 表名组成结构为：应用名_类名（如：testmodel_test）
+    name = models.CharField(max_length=20) # CharField（相当于varchar）、DateField（相当于datetime）， max_length 参数限定长度
+```
+4.执行命令创建表
+
+
 
 
