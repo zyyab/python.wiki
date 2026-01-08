@@ -2,7 +2,7 @@
 * django-admin startproject 项目名称 # 创建新项目
 * django-admin startapp 应用名称 # 创建新应用
 * django-admin check # 检查项目配置
-* django-admin makemigrations  # 创建迁移文件
+* django-admin makemigrations 应用名 # 创建迁移文件
 * django-admin migrate manage.py或python manage.py migrate        # 应用迁移到数据库，会查看 settings.py中的[INSTALLED_APPS]配置，并根据 settings.py 文件中的数据库配置和随应用提供的数据库迁移文件，创建任何必要的数据库表
 * python manage.py runserver [IP:端口] # 启动开发服务
 ## 项目结构
@@ -49,7 +49,9 @@ urlpatterns = [
 
 ## django-demo2 - 数据库配置（mysql）
 1.创建一个项目名为HelloWorld,创建一个app为TestModel,创建一个数据库testdb
+
 2.安装mysql驱动： pip install pymysql
+
 3.代码配置
 
 HelloWorld/settings.py
@@ -91,6 +93,14 @@ class Test(models.Model): # 表名组成结构为：应用名_类名（如：tes
     name = models.CharField(max_length=20) # CharField（相当于varchar）、DateField（相当于datetime）， max_length 参数限定长度
 ```
 4.执行命令创建表
+python manage.py makemigrations TestModel #创建迁移文件
+<img width="1323" height="852" alt="image" src="https://github.com/user-attachments/assets/194fb241-66c8-44c4-b845-ef184518829b" />
+python manage.py sqlmigrate TestModel 0001 # 查看迁移文件会执行的SQL语句
+<img width="1816" height="242" alt="image" src="https://github.com/user-attachments/assets/44bd8229-70b8-4938-9f08-7b753cbbb0de" />
+
+python manage.py migrate #创建模型里的数据表
+<img width="701" height="97" alt="image" src="https://github.com/user-attachments/assets/2cfd1661-853b-46b1-ae4a-1804953faf5e" />
+
 
 
 
