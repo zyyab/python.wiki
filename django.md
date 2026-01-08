@@ -93,12 +93,14 @@ class Test(models.Model): # 表名组成结构为：应用名_类名（如：tes
     name = models.CharField(max_length=20) # CharField（相当于varchar）、DateField（相当于datetime）， max_length 参数限定长度
 ```
 4.执行命令创建表
-python manage.py makemigrations TestModel #创建迁移文件
+
+* python manage.py makemigrations TestModel #创建迁移文件
 <img width="1323" height="852" alt="image" src="https://github.com/user-attachments/assets/194fb241-66c8-44c4-b845-ef184518829b" />
-python manage.py sqlmigrate TestModel 0001 # 查看迁移文件会执行的SQL语句
+
+* python manage.py sqlmigrate TestModel 0001 # 查看迁移文件会执行的SQL语句
 <img width="1816" height="242" alt="image" src="https://github.com/user-attachments/assets/44bd8229-70b8-4938-9f08-7b753cbbb0de" />
 
-python manage.py migrate #创建模型里的数据表
+* python manage.py migrate #创建模型里的数据表
 <img width="701" height="97" alt="image" src="https://github.com/user-attachments/assets/2cfd1661-853b-46b1-ae4a-1804953faf5e" />
 
 
