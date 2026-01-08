@@ -47,7 +47,7 @@ urlpatterns = [
 <img width="951" height="445" alt="image" src="https://github.com/user-attachments/assets/28d57f8e-6d75-48ae-8948-127dece418a4" />
 <img width="661" height="228" alt="image" src="https://github.com/user-attachments/assets/3d7262c3-7b43-4908-8fb6-e69010f1daab" />
 
-## django-demo2 - 数据库配置（mysql）
+## django-demo2 - 数据库配置&操作（mysql）
 1.创建一个项目名为HelloWorld,创建一个app为TestModel,创建一个数据库testdb
 
 2.安装mysql驱动： pip install pymysql
@@ -103,6 +103,11 @@ class Test(models.Model): # 表名组成结构为：应用名_类名（如：tes
 * python manage.py migrate #创建模型里的数据表
 <img width="701" height="97" alt="image" src="https://github.com/user-attachments/assets/2cfd1661-853b-46b1-ae4a-1804953faf5e" />
 
+5. 对数据表做增删改查操作
+* 添加
+* 查询
+* 修改
+* 删除
 
 
 
