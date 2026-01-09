@@ -104,7 +104,28 @@ class Test(models.Model): # 表名组成结构为：应用名_类名（如：tes
 <img width="701" height="97" alt="image" src="https://github.com/user-attachments/assets/2cfd1661-853b-46b1-ae4a-1804953faf5e" />
 
 5. 对数据表做增删改查操作
+settings.py同级目录下创建testdb.py文件，同级目录下urls.py添加路径配置：
+```python
+from django.contrib import admin
+from django.urls import path
+from . import testdb
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('testdb/', testdb.testdb),
+]
+```
+testdb.py操作数据表
 * 添加
+```python
+# -*- coding: utf-8 -*-
+from django.http import HttpResponse
+from TestModel.models import Test
+def testdb(request):
+    test1 = Test(name="abc")
+    test1.save()
+    return HttpResponse("<p>数据添加成功！</p>")
+```
 * 查询
 * 修改
 * 删除
