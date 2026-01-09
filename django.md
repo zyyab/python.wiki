@@ -164,20 +164,19 @@ def testdb(request):
 ```
 * 修改
 ```python
-    # 修改数据，可以用save()或update()
-    test2 = Test.objects.get(id=1)
-    test2.name = 'haha'
-    test2.save() # 方式1
-    Test.objects.filter(id=2).update(name='Google') # 方式2
-    return HttpResponse("<p>数据修改成功！</p>")
+# 修改数据，可以用save()或update()
+test2 = Test.objects.get(id=1)
+test2.name = 'haha'
+test2.save() # 方式1
+Test.objects.filter(id=2).update(name='Google') # 方式2
+return HttpResponse("<p>数据修改成功！</p>")
 ```
 * 删除
 ```python
-    # 删除
-    test3 = Test.objects.get(id=1) 
-    test3.delete() # 方式1
-
-    Test.objects.filter(id=2).delete() # 方式2
+# 删除
+test3 = Test.objects.get(id=1) 
+test3.delete() # 方式1
+Test.objects.filter(id=2).delete() # 方式2
 ```
 
 
